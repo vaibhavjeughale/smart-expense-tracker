@@ -1,6 +1,6 @@
 import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const VITE_API_URL= "https://smart-expense-tracker-7xny.onrender.com/api"
+const API_URL = VITE_API_URL || '/api';
 
 const axiosInstance = axios.create({
   baseURL: API_URL,
