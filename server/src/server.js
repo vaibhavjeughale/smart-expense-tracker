@@ -1,4 +1,5 @@
 require('dotenv').config();
+const cors = require('cors');
 const app = require('./app');
 const connectDB = require('./config/db');
 const { startRecurringJob } = require('./jobs/recurringJob');
@@ -7,6 +8,11 @@ const dns = require('node:dns');
 
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 const PORT = process.env.PORT || 5000;
+
+app.use(cors({
+  origin: 'https://smart-expense-tracker-7xny.onrender.com/',
+  credentials: true
+}));
 
 const start = async () => {
   try {
