@@ -1,0 +1,10 @@
+const express = require('express');
+const { getDashboard, getIncomeExpense, getCategoryBreakdown, getTrends } = require('../controllers/analyticsController');
+const { protect } = require('../middleware/authMiddleware');
+const router = express.Router();
+router.use(protect);
+router.get('/dashboard', getDashboard);
+router.get('/income-expense', getIncomeExpense);
+router.get('/category-breakdown', getCategoryBreakdown);
+router.get('/trends', getTrends);
+module.exports = router;
